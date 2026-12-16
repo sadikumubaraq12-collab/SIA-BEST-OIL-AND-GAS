@@ -1,4 +1,4 @@
-/* Basic Reset */
+
 * {
   margin: 0;
   padding: 0;
@@ -16,7 +16,6 @@ body {
   line-height: 1.6;
 }
 
-/* Header & Navigation */
 header {
   background-color: #0b2545;
   color: white;
@@ -46,7 +45,7 @@ nav a:hover {
   color: #ff6b00;
 }
 
-/* Hero Section */
+
 .hero {
   background-color: #13315c;
   color: white;
@@ -65,7 +64,7 @@ nav a:hover {
   margin: 0 auto 25px;
 }
 
-/* Buttons */
+
 .btn {
   display: inline-block;
   background-color: #ff6b00;
@@ -91,7 +90,7 @@ nav a:hover {
   background-color: #1ebe5d;
 }
 
-/* Main Container & Headings */
+
 .container {
   max-width: 1100px;
   margin: 0 auto;
@@ -105,7 +104,7 @@ h2 {
   margin-bottom: 35px;
 }
 
-/* Products Grid */
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -175,7 +174,7 @@ h2 {
   color: #ff6b00;
 }
 
-/* About Section */
+
 .about {
   background-color: #e9eef5;
   text-align: center;
@@ -187,7 +186,7 @@ h2 {
   font-size: 17px;
 }
 
-/* Contact Section */
+
 .contact-box {
   display: flex;
   flex-wrap: wrap;
@@ -231,7 +230,7 @@ input, select, textarea {
   font-size: 15px;
 }
 
-/* Floating WhatsApp Button */
+
 .whatsapp-float {
   position: fixed;
   bottom: 20px;
@@ -250,10 +249,129 @@ input, select, textarea {
   background-color: #1ebe5d;
 }
 
-/* Footer */
+
 footer {
   background-color: #0b2545;
   color: white;
   text-align: center;
   padding: 20px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+
+.hero h1 {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+.hero p {
+  animation: fadeUp 0.85s ease-out 0.15s both;
+}
+
+.hero .btn {
+  animation: fadeUp 0.9s ease-out 0.3s both;
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(255, 107, 0, 0.35);
+}
+
+
+nav a {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: #ff6b00;
+  transition: width 0.25s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+
+.card {
+  animation: fadeUp 0.65s ease-out both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-top-color 0.25s ease;
+}
+
+.card:nth-child(2) { animation-delay: 0.08s; }
+.card:nth-child(3) { animation-delay: 0.16s; }
+.card:nth-child(4) { animation-delay: 0.24s; }
+.card:nth-child(5) { animation-delay: 0.32s; }
+.card:nth-child(6) { animation-delay: 0.4s; }
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(11, 37, 69, 0.14);
+  border-top-color: #25D366;
+}
+
+
+.card-img {
+  transition: transform 0.35s ease;
+}
+
+.card:hover .card-img {
+  transform: scale(1.04);
+}
+
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #ff6b00;
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.whatsapp-float {
+  animation: gentlePulse 2.6s infinite ease-in-out;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  animation: none;
+  transform: scale(1.06);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
