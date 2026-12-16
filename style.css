@@ -112,6 +112,28 @@ h2 {
   gap: 24px;
 }
 
+.card-content button {
+  margin-top: auto;
+  width: 100%;
+  background-color: #25D366;
+  color: white;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.card-content button:hover {
+  background-color: #1ebe5d;
+}
+
+.card-content button:active {
+  transform: scale(0.98);
+}
+
 .card {
   background-color: white;
   border-radius: 8px;
@@ -120,6 +142,7 @@ h2 {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  cursor: pointer;
 }
 
 .card-img {
